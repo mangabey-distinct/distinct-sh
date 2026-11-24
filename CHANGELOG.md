@@ -5,6 +5,25 @@ All notable changes to the Distinct VS Code extension are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 
+## [0.12.0] - 2026-11-24
+
+Minor release since **0.11.0**: runtime architecture strikes (shared contracts, `lib/mcp`, snapshot-first Home, centralized service endpoints) plus custom container CLI discovery.
+
+### Added
+
+- **`distinct.containerRuntime.cliPath`**: point DISTINCT at a specific Docker- or Podman-compatible CLI when auto-discovery is not enough.
+
+### Changed
+
+- **Home** and **Local services** status read from the **runtime snapshot** only — one source of truth instead of duplicate Context API polling.
+- **MCP tool wiring** uses shared **`lib/mcp`** assets so individual-mode MCP stays aligned with container runtime layout.
+- **Local service URLs** (Context API, MCP, SQL language server, AI runtime) come from a single endpoint map in the runtime snapshot.
+
+### Fixed
+
+- **SQL language server** health and completions use one TCP client path; duplicate LSP status checks are removed.
+- **AI connection errors** from local services use a consistent, user-facing error shape across the extension UI.
+
 ## [0.11.0] - 2026-11-18
 
 ### Added
