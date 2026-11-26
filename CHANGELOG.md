@@ -5,6 +5,13 @@ All notable changes to the Distinct VS Code extension are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 
+## [0.12.2] - 2026-11-26
+
+### Fixed
+
+- **Container runtime compose probe** uses the same CLI argument layout as runtime commands, so compose version checks no longer pass a double `compose` when probing Podman or custom CLIs.
+- **Container CLI path** (`distinct.containerRuntime.cliPath`): when a configured path is rejected, DISTINCT logs the reason to the **Container Runtime** output channel instead of failing silently.
+
 ## [0.12.1] - 2026-11-24
 
 ### Fixed
