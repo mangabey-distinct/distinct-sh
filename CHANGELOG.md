@@ -5,6 +5,17 @@ All notable changes to the Distinct VS Code extension are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 
+## [0.12.3] - 2026-11-30
+
+### Added
+
+- **Container Runtime** and **Container Logs** output channels: CLI resolution, phase transitions, streamed pull/compose stderr, and throttled compose log tails when service state changes.
+
+### Fixed
+
+- **Podman daemon reachability**: the daemon `info` probe no longer treats Podman’s JSON output as unreachable when the template probe fails.
+- **Container runtime logging** calls use the dedicated runtime logger (fixes a bad `this._this._log` reference in status updates).
+
 ## [0.12.2] - 2026-11-26
 
 ### Fixed
