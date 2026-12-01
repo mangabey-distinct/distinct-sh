@@ -5,6 +5,37 @@ All notable changes to the Distinct VS Code extension are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 
+## [0.12.5] - 2026-12-01
+
+### Fixed
+
+- **Table Info**: validation for table-detail data works again with Zod v4, so column metadata loads instead of failing silently.
+- **Schema sync**: syncing a table schema creates or updates the project, dataset, and table records first, so schema sync jobs no longer fail on missing relations.
+- **Table Info startup**: faster knowledge fetch and fewer redundant auth checks when opening Table Info from Home.
+
+### Changed
+
+- **Webview initialization**: longer init timeout so slow extension host startup is less likely to flash a failure during Table Info and related views.
+
+### Added
+
+- **Developer / QA**: Tier 5 CDP end-to-end coverage for Table Info with a live BigQuery fixture (`npm run e2e:ui:tableinfo:dev`).
+
+## [0.12.4] - 2026-12-01
+
+### Added
+
+- **SQL language service reliability**: completions and related features start more reliably because the SQL LSP is no longer blocked waiting on the context API.
+
+### Fixed
+
+- **Home page startup**: fewer init races so the home view and settings load more consistently on first open.
+- **Container runtime logging**: corrected a logging typo in runtime status updates.
+
+### Changed
+
+- **Developer / QA**: expanded autonomous VS Code E2E harness (CDP UI scenarios, Docker forwarding, JSONL extension logs) for faster regression coverage before releases.
+
 ## [0.12.3] - 2026-11-30
 
 ### Added
