@@ -5,6 +5,12 @@ All notable changes to the Distinct VS Code extension are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 
+## [0.12.6] - 2026-12-03
+
+### Fixed
+
+- **MCP BigQuery queries**: after you refresh Google application default credentials on the host, MCP `run_query` and dry-run pick up the new credentials without a manual restart — including one-time retry on credential errors, cache bust when the ADC file changes, and recreating `distinct-mcp` when the host ADC revision changes.
+
 ## [0.12.5] - 2026-12-01
 
 ### Fixed
