@@ -5,6 +5,61 @@ All notable changes to the Distinct VS Code extension are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 
+## [0.12.10] - 2026-12-13
+
+### Added
+
+- **Send feedback** can attach logs, extension state, an image, or a file, and includes a **Bad completion** type.
+- **Settings** includes an **AI service** section.
+
+### Changed
+
+- **Local services** check health every 30 seconds. Routine MCP health probes no longer fill the logs.
+- **Settings** fields pinned by the environment show a lock and cannot be edited.
+- **ORDER BY** completions work after **UNION**, **INTERSECT**, and **EXCEPT**.
+- **Quoted table paths** (for example `` `project.dataset.` ``) list that dataset’s tables, and a typed prefix narrows them.
+- **WINDOW** definitions complete columns the same way **OVER** does.
+- **INSERT** column lists offer the target table’s columns.
+- **CREATE TABLE ... AS** keeps the new table’s columns available in the next statement.
+- Nested queries in **UPDATE** and **DELETE** complete the inner query’s columns first.
+- A typed prefix such as `or` or `use` still matches names. A finished keyword such as `SELECT` or `FROM` followed by a space does not.
+- Updated **bigquery-sql-completion** to **0.4.3** for the bundled SQL language server.
+
+### Fixed
+
+- **Schema sync** that hangs, is cancelled, or is still running after a restart shows **Schema sync stopped** (“Schema sync stopped. Run it again.”) in Schema Explorer and Table Info instead of staying in progress. The banner names the table. Starting another sync stops the one already running. A warehouse failure still shows as **Schema sync failed**.
+
+## [0.12.9] - 2026-12-06
+
+### Added
+
+- **Column hover** in SQL editors shows the warehouse column description, data type, and categorical sample values when schema metadata is available.
+
+### Changed
+
+- **HAVING** completions now offer aliases from the query **SELECT** list.
+- **JSON path** completion no longer suggests unrelated columns or functions when the cursor is on a JSON dot or `JSON_EXTRACT` path segment.
+- Updated **bigquery-sql-completion** to **0.4.1** for the bundled SQL language server.
+
+## [0.12.8] - 2026-12-06
+
+### Changed
+
+- Updated **bigquery-sql-completion** to **0.4.0** for the bundled SQL language server (completion engine and schema sync).
+
+## [0.12.7] - 2026-12-06
+
+### Changed
+
+- **Sign-in is removed.** Local use has no account.
+- **AI models** are two settings: `distinct.ai.textModel` and `distinct.ai.embeddingModel`.
+- **Workspace file-search settings** are removed.
+- **Team/hosted settings and MCP** are removed; the extension is local-install only with a single local MCP server.
+
+### Fixed
+
+- **Extension startup tests** pass again after activation and view-handler refactors.
+
 ## [0.12.6] - 2026-12-03
 
 ### Fixed
